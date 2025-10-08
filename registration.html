@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membership Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Membership Registration Form</h2>
+    <form id="registrationForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" placeholder="Enter your full name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="studentid">Student ID:</label>
+      <input type="text" id="studentid" placeholder="Enter your Student ID" required>
+
+      <label for="major">Major:</label>
+      <select id="major" required>
+        <option value="">-- Select Major --</option>
+        <option value="Information Systems">Information Systems</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Data Science">Data Science</option>
+        <option value="Software Engineering">Software Engineering</option>
+      </select>
+
+      <label for="reason">Reason for Joining:</label>
+      <textarea id="reason" rows="3" placeholder="Tell us why you want to join" required></textarea>
+
+      <button type="submit" id="registerBtn">Register</button>
+    </form>
+
+    <div id="successMessage" class="success-box" style="display:none;">
+      <h3>Registration Successful!</h3>
+      <p><b>Name:</b> <span id="resultName"></span></p>
+      <p><b>Email:</b> <span id="resultEmail"></span></p>
+      <p><b>Student ID:</b> <span id="resultStudentId"></span></p>
+      <p><b>Major:</b> <span id="resultMajor"></span></p>
+      <p><b>Reason:</b> <span id="resultReason"></span></p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registrationForm');
+    const successBox = document.getElementById('successMessage');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // ambil data input
+      document.getElementById('resultName').textContent = document.getElementById('name').value;
+      document.getElementById('resultEmail').textContent = document.getElementById('email').value;
+      document.getElementById('resultStudentId').textContent = document.getElementById('studentid').value;
+      document.getElementById('resultMajor').textContent = document.getElementById('major').value;
+      document.getElementById('resultReason').textContent = document.getElementById('reason').value;
+
+      // tampilkan hasil dan sembunyikan form
+      form.style.display = 'none';
+      successBox.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
